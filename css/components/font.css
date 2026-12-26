@@ -1,0 +1,13 @@
+.badge-font {
+    min-width: 152px;
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    gap: 8px;
+}
+
+.badge-font__sample {
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--ink);
+}

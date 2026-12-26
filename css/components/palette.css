@@ -1,0 +1,57 @@
+.badge-palette {
+    min-width: 176px;
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    gap: 10px;
+}
+
+.badge-palette__swatches {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge-palette__swatch {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: var(--swatch-color);
+    cursor: pointer;
+    box-shadow:
+            0 4px 10px rgba(29, 29, 31, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition:
+            transform 0.26s cubic-bezier(0.34, 1.45, 0.4, 1),
+            box-shadow 0.22s ease;
+}
+
+.badge-palette__swatch:hover {
+    transform: translateY(-2px) scale(1.06);
+}
+
+.badge-palette__swatch.is-copied {
+    transform: scale(0.92);
+    box-shadow:
+            0 0 0 3px rgba(255, 255, 255, 0.75),
+            0 6px 14px rgba(29, 29, 31, 0.22);
+}
+
+.badge-palette__swatch:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.48);
+    outline-offset: 2px;
+}
+
+.badge-palette__meta {
+    font-size: 0.72rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    min-height: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-palette__swatch {
+        transition: none;
+    }
+}

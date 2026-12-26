@@ -1,0 +1,96 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.stage {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 28px 72px;
+    overflow-x: hidden;
+    overflow-y: visible;
+}
+
+.fluid-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.board-dock {
+    position: relative;
+    z-index: 1;
+    width: min(1160px, 100%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Contenedor base compartido del tablero (pedestal de cada pieza) */
+:where(.board-badge) {
+    position: relative;
+    padding: 15px 20px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.44) 0%,
+            rgba(255, 255, 255, 0.18) 48%,
+            rgba(255, 255, 255, 0.28) 100%
+    );
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    box-shadow: var(--surface-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+:where(.board-badge)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+            120% 80% at 15% 0%,
+            var(--surface-highlight) 0%,
+            rgba(255, 255, 255, 0) 58%
+    );
+    opacity: 0.7;
+}
+
+:where(.board-badge > *) {
+    position: relative;
+    z-index: 1;
+}
+
+:where(.board-badge__label) {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+}

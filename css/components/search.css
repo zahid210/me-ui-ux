@@ -1,0 +1,184 @@
+.badge-search {
+    width: 268px;
+    overflow: visible;
+    gap: 10px;
+    z-index: 2;
+}
+
+.badge-search.is-open {
+    z-index: 32;
+}
+
+.badge-search__control {
+    position: relative;
+}
+
+.badge-search__wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.badge-search__icon {
+    position: absolute;
+    left: 12px;
+    width: 15px;
+    height: 15px;
+    color: var(--muted);
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    transition: color 0.2s ease;
+}
+
+.badge-search__icon svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.badge-search__field {
+    width: 100%;
+    padding: 9px 34px 9px 36px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.52);
+    box-shadow:
+            inset 0 1px 3px rgba(29, 29, 31, 0.06),
+            0 1px 0 rgba(255, 255, 255, 0.72);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    outline: none;
+    transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.badge-search__field::placeholder {
+    color: rgba(29, 29, 31, 0.42);
+}
+
+.badge-search__field:focus {
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow:
+            inset 0 1px 2px rgba(29, 29, 31, 0.05),
+            0 0 0 3px rgba(29, 29, 31, 0.08);
+}
+
+.badge-search__field:focus + .badge-search__icon,
+.badge-search__wrap:focus-within .badge-search__icon {
+    color: var(--ink);
+}
+
+.badge-search__clear {
+    position: absolute;
+    right: 7px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.badge-search__clear.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.badge-search__clear:hover {
+    color: var(--ink);
+    background: rgba(29, 29, 31, 0.08);
+}
+
+.badge-search__clear:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: 2px;
+}
+
+/* Sugerencias flotantes */
+.badge-search__results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    padding: 5px;
+    border-radius: 16px;
+    background: linear-gradient(
+            155deg,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0.74) 100%
+    );
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.94),
+            0 16px 34px rgba(29, 29, 31, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+    transform-origin: top center;
+    pointer-events: none;
+    transition:
+            opacity 0.2s ease,
+            transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-search.is-open .badge-search__results {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.badge-search__option {
+    width: 100%;
+    padding: 8px 11px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+}
+
+.badge-search__option:hover,
+.badge-search__option.is-active {
+    background: rgba(29, 29, 31, 0.08);
+}
+
+.badge-search__empty {
+    padding: 8px 11px;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-search__icon,
+    .badge-search__field,
+    .badge-search__clear,
+    .badge-search__results,
+    .badge-search__option {
+        transition: none;
+    }
+}

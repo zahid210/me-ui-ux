@@ -1,0 +1,36 @@
+.badge-dots {
+    min-width: 152px;
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    gap: 12px;
+}
+
+.badge-dots__group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.badge-dots__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(29, 29, 31, 0.20);
+    cursor: pointer;
+    transition: background-color 0.22s ease;
+}
+
+.badge-dots__dot:hover {
+    background: rgba(29, 29, 31, 0.38);
+}
+
+.badge-dots__dot[aria-selected="true"] {
+    background: var(--ink);
+}
+
+.badge-dots__dot:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: 3px;
+}

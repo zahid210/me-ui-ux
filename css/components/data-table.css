@@ -1,0 +1,275 @@
+.badge-data-table {
+    width: min(560px, 94vw);
+    padding: 15px 20px 18px;
+    overflow: visible;
+    gap: 12px;
+    z-index: 2;
+}
+
+.badge-data-table.has-open-menu {
+    z-index: 40;
+}
+
+/* Barra superior heredando Search Bar y Dropdown en modo compacto */
+.badge-data-table__toolbar {
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.badge-data-table__toolbar .badge-search {
+    width: auto;
+    min-width: 190px;
+    flex: 1 1 200px;
+    padding: 0;
+    border-radius: 999px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    gap: 0;
+    z-index: 1;
+}
+
+.badge-data-table__toolbar .badge-search::before,
+.badge-data-table__toolbar .badge-search__label,
+.badge-data-table__toolbar .badge-search__results {
+    display: none;
+}
+
+.badge-data-table__toolbar .badge-dropdown {
+    min-width: 164px;
+    padding: 0;
+    border-radius: 13px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    gap: 0;
+    z-index: 25;
+}
+
+.badge-data-table__toolbar .badge-dropdown.is-open {
+    z-index: 60;
+}
+
+.badge-data-table__toolbar .badge-dropdown::before,
+.badge-data-table__toolbar .badge-dropdown__label {
+    display: none;
+}
+
+.badge-data-table__toolbar .badge-dropdown__trigger {
+    padding: 8px 13px;
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.82);
+}
+
+.badge-data-table__toolbar .badge-dropdown__menu {
+    z-index: 70;
+    background: linear-gradient(
+            160deg,
+            rgba(255, 255, 255, 0.98) 0%,
+            rgba(248, 248, 251, 0.95) 100%
+    );
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 1),
+            0 18px 36px rgba(29, 29, 31, 0.2);
+}
+
+/* Tabla translúcida sin bordes sólidos */
+.badge-data-table__scroll {
+    z-index: 1;
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.34);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.72),
+            0 4px 12px rgba(29, 29, 31, 0.05);
+}
+
+.badge-data-table__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    text-align: left;
+}
+
+.badge-data-table__thead th {
+    padding: 0;
+    background: rgba(255, 255, 255, 0.38);
+    box-shadow: inset 0 -1px 0 rgba(29, 29, 31, 0.06);
+}
+
+.badge-data-table__sort-btn {
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.badge-data-table__sort-btn:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.badge-data-table__sort-btn.is-sorted {
+    color: var(--ink);
+}
+
+.badge-data-table__sort-btn:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: -2px;
+}
+
+.badge-data-table__sort-indicator {
+    font-size: 0.68rem;
+    opacity: 0.45;
+    transition: opacity 0.16s ease, transform 0.2s ease;
+}
+
+.badge-data-table__sort-btn.is-sorted .badge-data-table__sort-indicator {
+    opacity: 1;
+}
+
+.badge-data-table__tbody tr {
+    transition: background-color 0.16s ease;
+}
+
+.badge-data-table__tbody tr:not(:last-child) {
+    box-shadow: inset 0 -1px 0 rgba(29, 29, 31, 0.05);
+}
+
+.badge-data-table__tbody tr:hover {
+    background: rgba(255, 255, 255, 0.46);
+}
+
+.badge-data-table__tbody td {
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.badge-data-table__cell--num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+.badge-data-table__cell--muted {
+    color: var(--muted);
+}
+
+.badge-data-table__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    background: rgba(29, 29, 31, 0.08);
+    color: var(--ink);
+}
+
+.badge-data-table__pill.is-ready {
+    background: rgba(29, 29, 31, 0.86);
+    color: #f5f5f7;
+}
+
+.badge-data-table__empty {
+    text-align: center;
+    padding: 20px 14px !important;
+    color: var(--muted) !important;
+    font-size: 0.82rem;
+}
+
+/* Paginación compacta */
+.badge-data-table__footer {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badge-data-table__meta {
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.badge-data-table__pager {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-data-table__page-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.56);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+
+.badge-data-table__page-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.badge-data-table__page-btn:active:not(:disabled) {
+    transform: scale(0.92);
+}
+
+.badge-data-table__page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.badge-data-table__page-btn:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: 2px;
+}
+
+.badge-data-table__page-info {
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    min-width: 36px;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-data-table__sort-btn,
+    .badge-data-table__sort-indicator,
+    .badge-data-table__tbody tr,
+    .badge-data-table__page-btn {
+        transition: none;
+    }
+}

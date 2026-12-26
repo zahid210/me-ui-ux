@@ -1,0 +1,176 @@
+.badge-stepper {
+    min-width: 288px;
+    gap: 12px;
+}
+
+.badge-stepper__track {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0;
+    padding: 4px 2px 2px;
+}
+
+/* Carril base y progreso líquido continuo entre nodos */
+.badge-stepper__rail,
+.badge-stepper__liquid-fill {
+    position: absolute;
+    top: 16px;
+    left: var(--rail-start, 14%);
+    height: 3px;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.badge-stepper__rail {
+    width: var(--rail-span, 72%);
+    background: rgba(29, 29, 31, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.badge-stepper__liquid-fill {
+    width: var(--rail-span, 72%);
+    transform-origin: left center;
+    transform: scaleX(var(--liquid-progress, 0));
+    background: linear-gradient(
+            90deg,
+            rgba(29, 29, 31, 0.72) 0%,
+            rgba(29, 29, 31, 0.96) 72%,
+            rgba(255, 255, 255, 0.92) 100%
+    );
+    box-shadow:
+            0 0 10px rgba(29, 29, 31, 0.22),
+            inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: transform 0.56s cubic-bezier(0.34, 1.38, 0.42, 1);
+    will-change: transform;
+}
+
+.badge-stepper__step {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--font-sans);
+}
+
+.badge-stepper__node {
+    position: relative;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.52);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.82),
+            0 3px 8px rgba(29, 29, 31, 0.06);
+    transition:
+            background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+            color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.44s cubic-bezier(0.34, 1.35, 0.4, 1),
+            box-shadow 0.34s ease;
+}
+
+.badge-stepper__glyph {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    display: grid;
+    place-items: center;
+}
+
+.badge-stepper__num,
+.badge-stepper__check {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transition:
+            transform 0.38s cubic-bezier(0.34, 1.4, 0.4, 1),
+            opacity 0.26s ease;
+    will-change: transform, opacity;
+}
+
+.badge-stepper__num {
+    font-size: 0.76rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+}
+
+.badge-stepper__check {
+    transform: scale(0.35) rotate(-35deg);
+    opacity: 0;
+}
+
+.badge-stepper__check svg {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.badge-stepper__step.is-done .badge-stepper__node {
+    background: rgba(29, 29, 31, 0.84);
+    color: #f5f5f7;
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.32),
+            0 4px 10px rgba(29, 29, 31, 0.14);
+}
+
+.badge-stepper__step.is-done .badge-stepper__num {
+    transform: scale(0.4) rotate(28deg);
+    opacity: 0;
+}
+
+.badge-stepper__step.is-done .badge-stepper__check {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+}
+
+.badge-stepper__step[aria-current="step"] .badge-stepper__node {
+    background: var(--ink);
+    color: #ffffff;
+    transform: scale(1.1);
+    box-shadow:
+            0 0 0 4px rgba(255, 255, 255, 0.58),
+            0 6px 14px rgba(29, 29, 31, 0.18);
+}
+
+.badge-stepper__title {
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color 0.24s ease;
+}
+
+.badge-stepper__step.is-done .badge-stepper__title,
+.badge-stepper__step[aria-current="step"] .badge-stepper__title {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.badge-stepper__step:focus-visible {
+    outline: none;
+}
+
+.badge-stepper__step:focus-visible .badge-stepper__node {
+    outline: 2px solid rgba(29, 29, 31, 0.48);
+    outline-offset: 3px;
+}

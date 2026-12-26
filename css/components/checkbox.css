@@ -1,0 +1,97 @@
+.badge-checkbox {
+    min-width: 196px;
+    z-index: 2;
+}
+
+.badge-checkbox__row {
+    width: 100%;
+    border: none;
+    padding: 4px 2px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.badge-checkbox__row:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.badge-checkbox__box {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.76);
+    box-shadow:
+            inset 0 1px 3px rgba(29, 29, 31, 0.16),
+            0 1px 0 rgba(255, 255, 255, 0.92);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+            background-color 0.2s ease,
+            box-shadow 0.22s ease,
+            transform 0.2s cubic-bezier(0.34, 1.45, 0.4, 1);
+}
+
+.badge-checkbox__row:hover .badge-checkbox__box {
+    box-shadow:
+            0 0 0 3px rgba(255, 255, 255, 0.48),
+            inset 0 1px 3px rgba(29, 29, 31, 0.18);
+}
+
+.badge-checkbox__row:active .badge-checkbox__box {
+    transform: scale(0.92);
+}
+
+.badge-checkbox__box svg {
+    width: 12px;
+    height: 12px;
+    display: block;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    opacity: 0;
+    transform: scale(0.55);
+    transition:
+            opacity 0.15s ease,
+            transform 0.26s cubic-bezier(0.34, 1.55, 0.4, 1);
+}
+
+.badge-checkbox__row[aria-checked="true"] .badge-checkbox__box {
+    background: var(--ink);
+    box-shadow:
+            0 0 0 3px rgba(255, 255, 255, 0.6),
+            0 3px 8px rgba(29, 29, 31, 0.18);
+}
+
+.badge-checkbox__row[aria-checked="true"] .badge-checkbox__box svg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.badge-checkbox__title {
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-checkbox__box,
+    .badge-checkbox__box svg {
+        transition: none;
+    }
+}

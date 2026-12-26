@@ -1,0 +1,102 @@
+.badge-radio {
+    min-width: 210px;
+}
+
+.badge-radio__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.32);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.7),
+            0 4px 12px rgba(29, 29, 31, 0.05);
+}
+
+.badge-radio__option {
+    width: 100%;
+    min-height: 30px;
+    padding: 4px 6px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.2s ease;
+}
+
+.badge-radio__option:hover {
+    color: var(--ink);
+}
+
+.badge-radio__option[aria-checked="true"] {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.badge-radio__option:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: 2px;
+}
+
+.badge-radio__circle {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.68);
+    box-shadow:
+            inset 0 1px 3px rgba(29, 29, 31, 0.16),
+            0 1px 0 rgba(255, 255, 255, 0.88);
+    display: grid;
+    place-items: center;
+    transition:
+            background-color 0.22s ease,
+            box-shadow 0.24s ease,
+            transform 0.24s cubic-bezier(0.34, 1.45, 0.4, 1);
+}
+
+.badge-radio__option:hover .badge-radio__circle {
+    box-shadow:
+            0 0 0 3px rgba(255, 255, 255, 0.42),
+            inset 0 1px 3px rgba(29, 29, 31, 0.18);
+}
+
+.badge-radio__circle::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #ffffff;
+    transform: scale(0);
+    transition: transform 0.34s cubic-bezier(0.34, 1.55, 0.4, 1);
+}
+
+.badge-radio__option[aria-checked="true"] .badge-radio__circle {
+    background: var(--ink);
+    box-shadow:
+            0 0 0 3px rgba(255, 255, 255, 0.58),
+            0 3px 8px rgba(29, 29, 31, 0.18);
+}
+
+.badge-radio__option[aria-checked="true"] .badge-radio__circle::after {
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-radio__option,
+    .badge-radio__circle,
+    .badge-radio__circle::after {
+        transition: none;
+    }
+}

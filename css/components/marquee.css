@@ -1,0 +1,134 @@
+.badge-marquee {
+    width: min(560px, 94vw);
+    padding: 15px 20px 18px;
+    z-index: 2;
+}
+
+.badge-marquee__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badge-marquee__hint {
+    font-size: 0.7rem;
+    color: var(--muted);
+}
+
+.badge-marquee__viewport {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+    padding: 12px 0;
+    -webkit-mask-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            #000 10%,
+            #000 90%,
+            transparent 100%
+    );
+    mask-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            #000 10%,
+            #000 90%,
+            transparent 100%
+    );
+}
+
+.badge-marquee__track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marqueeScroll var(--marquee-duration, 24s) linear infinite;
+    will-change: transform;
+}
+
+.badge-marquee__viewport:hover .badge-marquee__track,
+.badge-marquee__viewport:focus-within .badge-marquee__track {
+    animation-play-state: paused;
+}
+
+.badge-marquee__group {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding-right: 36px;
+}
+
+.badge-marquee__brand {
+    border: none;
+    background: transparent;
+    padding: 4px 2px;
+    color: var(--ink);
+    opacity: 0.62;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.38, 0.4, 1);
+}
+
+.badge-marquee__brand:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.badge-marquee__brand:active {
+    transform: scale(0.96);
+}
+
+.badge-marquee__brand:focus-visible {
+    opacity: 1;
+    outline: 2px solid rgba(29, 29, 31, 0.48);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.badge-marquee__logo {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.badge-marquee__logo svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    fill: currentColor;
+}
+
+@keyframes marqueeScroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-marquee__track {
+        animation: none;
+        transform: none;
+    }
+
+    .badge-marquee__viewport {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .badge-marquee__brand {
+        transition: none;
+    }
+}

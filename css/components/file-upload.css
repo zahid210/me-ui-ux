@@ -1,0 +1,201 @@
+.badge-file-upload {
+    width: min(340px, 94vw);
+    padding: 15px 20px 18px;
+    z-index: 2;
+}
+
+.badge-file-upload__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.badge-file-upload__dropzone {
+    width: 100%;
+    padding: 18px 14px;
+    border: none;
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.36);
+    box-shadow:
+            inset 0 0 0 1.5px rgba(29, 29, 31, 0.14),
+            inset 0 1px 0 rgba(255, 255, 255, 0.78),
+            0 4px 12px rgba(29, 29, 31, 0.05);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    text-align: center;
+    transition:
+            background-color 0.2s ease,
+            box-shadow 0.22s ease,
+            transform 0.22s cubic-bezier(0.34, 1.38, 0.4, 1);
+}
+
+.badge-file-upload__dropzone:hover {
+    background: rgba(255, 255, 255, 0.58);
+}
+
+.badge-file-upload__dropzone.is-dragover {
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow:
+            inset 0 0 0 2px rgba(29, 29, 31, 0.42),
+            0 0 0 4px rgba(29, 29, 31, 0.08);
+    transform: scale(0.99);
+}
+
+.badge-file-upload__dropzone:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.48);
+    outline-offset: 2px;
+}
+
+.badge-file-upload__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    margin-bottom: 2px;
+}
+
+.badge-file-upload__icon svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.badge-file-upload__cta {
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+}
+
+.badge-file-upload__hint {
+    font-size: 0.72rem;
+    color: var(--muted);
+}
+
+.badge-file-upload__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-x: hidden;
+}
+
+.badge-file-upload__item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.56);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.86),
+            0 3px 10px rgba(29, 29, 31, 0.05);
+    will-change: transform, opacity;
+}
+
+.badge-file-upload__item.is-removing {
+    pointer-events: none;
+    animation: fileUploadSlideOutRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fileUploadSlideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(112%);
+        opacity: 0;
+    }
+}
+
+.badge-file-upload__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badge-file-upload__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+}
+
+.badge-file-upload__name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge-file-upload__size {
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.badge-file-upload__remove {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(29, 29, 31, 0.06);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.badge-file-upload__remove:hover {
+    background: rgba(29, 29, 31, 0.15);
+    color: var(--ink);
+}
+
+.badge-file-upload__remove:active {
+    transform: scale(0.92);
+}
+
+/* Herencia visual del carril de progreso existente */
+.badge-file-upload__item .badge-progress__rail {
+    height: 6px;
+    cursor: default;
+}
+
+.badge-file-upload__item .badge-progress__fill {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-file-upload__dropzone,
+    .badge-file-upload__remove,
+    .badge-file-upload__item.is-removing,
+    .badge-file-upload__item .badge-progress__fill {
+        animation: none;
+        transition: none;
+    }
+}

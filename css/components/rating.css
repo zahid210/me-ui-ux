@@ -1,0 +1,170 @@
+.badge-rating {
+    min-width: 248px;
+    gap: 12px;
+    z-index: 2;
+}
+
+.badge-rating__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.badge-rating__row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.badge-rating__row-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px;
+}
+
+.badge-rating__row-name {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+}
+
+.badge-rating__score {
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+
+.badge-rating__group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.36);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.76),
+            0 4px 12px rgba(29, 29, 31, 0.05);
+}
+
+.badge-rating__btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(29, 29, 31, 0.22);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+            color 0.2s ease,
+            background-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+.badge-rating__btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.badge-rating__btn--emoji svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.badge-rating__btn:hover {
+    background: rgba(255, 255, 255, 0.62);
+}
+
+/* Estrellas: ámbar UI/UX suave */
+.badge-rating__row--stars .badge-rating__btn.is-active,
+.badge-rating__row--stars .badge-rating__btn.is-preview {
+    color: #d4941a;
+}
+
+.badge-rating__row--stars .badge-rating__btn.is-active {
+    filter: drop-shadow(0 2px 5px rgba(212, 148, 26, 0.24));
+}
+
+/* Favorito: coral/rosa amigable */
+.badge-rating__row--hearts .badge-rating__btn.is-active,
+.badge-rating__row--hearts .badge-rating__btn.is-preview {
+    color: #d65a74;
+}
+
+.badge-rating__row--hearts .badge-rating__btn.is-active {
+    filter: drop-shadow(0 2px 5px rgba(214, 90, 116, 0.24));
+}
+
+/* Satisfacción: escala semántica suave */
+.badge-rating__row--emoji .badge-rating__btn[data-level="1"] {
+    --mood-color: #cf5c5c;
+    --mood-bg: rgba(207, 92, 92, 0.14);
+}
+.badge-rating__row--emoji .badge-rating__btn[data-level="2"] {
+    --mood-color: #d4883a;
+    --mood-bg: rgba(212, 136, 58, 0.14);
+}
+.badge-rating__row--emoji .badge-rating__btn[data-level="3"] {
+    --mood-color: #6f7682;
+    --mood-bg: rgba(111, 118, 130, 0.14);
+}
+.badge-rating__row--emoji .badge-rating__btn[data-level="4"] {
+    --mood-color: #3d9970;
+    --mood-bg: rgba(61, 153, 112, 0.14);
+}
+.badge-rating__row--emoji .badge-rating__btn[data-level="5"] {
+    --mood-color: #278a65;
+    --mood-bg: rgba(39, 138, 101, 0.16);
+}
+
+.badge-rating__row--emoji .badge-rating__btn.is-preview {
+    color: var(--mood-color);
+    background: var(--mood-bg);
+}
+
+.badge-rating__row--emoji .badge-rating__btn.is-active {
+    color: var(--mood-color);
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            0 0 0 2px var(--mood-bg);
+}
+
+/* Pulso corto solo al confirmar selección (sin temblor en hover) */
+.badge-rating__btn.is-pop {
+    animation: ratingConfirmPulse 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ratingConfirmPulse {
+    0% {
+        transform: scale(0.92);
+    }
+    60% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.badge-rating__btn:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.48);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-rating__btn {
+        animation: none;
+        transition: none;
+    }
+}

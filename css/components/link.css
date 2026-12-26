@@ -1,0 +1,87 @@
+.badge-link {
+    min-width: 224px;
+    z-index: 2;
+}
+
+.badge-link__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.badge-link__item {
+    position: relative;
+    padding: 1px 0;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.badge-link__item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    border-radius: 999px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0.55;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-link__item:hover {
+    opacity: 1;
+}
+
+.badge-link__item:hover::after,
+.badge-link__item:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.badge-link__item:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.badge-link__item--muted {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 400;
+}
+
+.badge-link__item--muted:hover {
+    color: var(--ink);
+}
+
+.badge-link__inline-prompt {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.35;
+}
+
+.badge-link__inline-prompt .badge-link__item {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-link__item,
+    .badge-link__item::after {
+        transition: none;
+    }
+}
