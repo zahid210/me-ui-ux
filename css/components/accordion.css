@@ -1,0 +1,126 @@
+.badge-accordion {
+    width: 296px;
+}
+
+.badge-accordion__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.badge-accordion__item {
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.34);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.72),
+            0 4px 12px rgba(29, 29, 31, 0.04);
+    transition: background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.badge-accordion__item:not(.is-open):hover {
+    background: rgba(255, 255, 255, 0.46);
+}
+
+.badge-accordion__item.is-open {
+    background: rgba(255, 255, 255, 0.56);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.88),
+            0 6px 16px rgba(29, 29, 31, 0.06);
+}
+
+.badge-accordion__trigger {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 15px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.badge-accordion__trigger:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: -2px;
+}
+
+.badge-accordion__chevron {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    transition:
+            transform 0.36s cubic-bezier(0.34, 1.35, 0.4, 1),
+            background-color 0.2s ease,
+            color 0.2s ease;
+}
+
+.badge-accordion__item.is-open .badge-accordion__chevron {
+    transform: rotate(180deg);
+    background: var(--ink);
+    color: #f5f5f7;
+}
+
+.badge-accordion__chevron svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.badge-accordion__collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-accordion__item.is-open .badge-accordion__collapse {
+    grid-template-rows: 1fr;
+}
+
+.badge-accordion__inner {
+    overflow: hidden;
+}
+
+.badge-accordion__content {
+    margin: 0;
+    padding: 0 12px 11px;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--muted);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+            opacity 0.24s ease,
+            transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-accordion__item.is-open .badge-accordion__content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-accordion__item,
+    .badge-accordion__chevron,
+    .badge-accordion__collapse,
+    .badge-accordion__content {
+        transition: none;
+    }
+}

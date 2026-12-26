@@ -1,0 +1,179 @@
+.badge-otp {
+    width: 288px;
+}
+
+.badge-otp__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.badge-otp__clear {
+    border: none;
+    border-radius: 999px;
+    padding: 3px 10px;
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+            background-color 0.18s ease,
+            color 0.18s ease,
+            transform 0.2s cubic-bezier(0.34, 1.4, 0.4, 1);
+}
+
+.badge-otp__clear:hover {
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--ink);
+}
+
+.badge-otp__clear:active {
+    transform: scale(0.94);
+}
+
+.badge-otp__clear:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: 2px;
+}
+
+.badge-otp__cells {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+}
+
+.badge-otp__cells.is-shake {
+    animation: otpShake 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes otpShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    22% {
+        transform: translateX(-5px);
+    }
+    52% {
+        transform: translateX(5px);
+    }
+    78% {
+        transform: translateX(-2px);
+    }
+}
+
+.badge-otp__cell {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.48);
+    box-shadow:
+            inset 0 1px 3px rgba(29, 29, 31, 0.07),
+            0 1px 0 rgba(255, 255, 255, 0.74);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.02rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+    caret-color: var(--ink);
+    transition:
+            background-color 0.22s ease,
+            color 0.22s ease,
+            box-shadow 0.24s ease,
+            transform 0.26s cubic-bezier(0.34, 1.45, 0.4, 1);
+}
+
+.badge-otp__cell:focus {
+    background: rgba(255, 255, 255, 0.86);
+    transform: translateY(-1.5px);
+    box-shadow:
+            inset 0 1px 0 #ffffff,
+            0 0 0 3px rgba(29, 29, 31, 0.1),
+            0 6px 14px rgba(29, 29, 31, 0.08);
+}
+
+.badge-otp__cell.is-filled {
+    background: rgba(255, 255, 255, 0.74);
+}
+
+.badge-otp__cell.is-pop {
+    animation: otpCellPop 0.26s cubic-bezier(0.34, 1.5, 0.4, 1);
+}
+
+@keyframes otpCellPop {
+    0% {
+        transform: scale(0.92);
+    }
+    55% {
+        transform: scale(1.07);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.badge-otp.is-valid .badge-otp__cell {
+    box-shadow:
+            inset 0 1px 0 #ffffff,
+            0 0 0 2px rgba(46, 148, 105, 0.34);
+    color: #1f7a54;
+}
+
+.badge-otp.is-error .badge-otp__cell {
+    box-shadow:
+            inset 0 1px 0 #ffffff,
+            0 0 0 2px rgba(207, 92, 92, 0.36);
+    color: #b84444;
+}
+
+.badge-otp__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.72rem;
+    color: var(--muted);
+}
+
+.badge-otp__status {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    transition: color 0.22s ease;
+}
+
+.badge-otp.is-valid .badge-otp__status {
+    color: #1f7a54;
+    font-weight: 600;
+}
+
+.badge-otp.is-error .badge-otp__status {
+    color: #b84444;
+    font-weight: 600;
+}
+
+.badge-otp__hint {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.78;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-otp__clear,
+    .badge-otp__cell,
+    .badge-otp__status {
+        transition: none;
+    }
+
+    .badge-otp__cells.is-shake,
+    .badge-otp__cell.is-pop {
+        animation: none;
+    }
+}

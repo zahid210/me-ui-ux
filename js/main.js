@@ -11,7 +11,7 @@ import { createStepperBadge } from './components/stepper.js';
 import { createCounterBadge } from './components/counter.js';
 import { createSidebarBadge } from './components/sidebar.js';
 import { createSkeletonBadge } from './components/skeleton.js';
-import { createModalBadge } from './components/modal.js';
+import { createModalBadge, openModal } from './components/modal.js';
 import { createButtonsBadge } from './components/buttons.js';
 import { createProgressBadge } from './components/progress.js';
 import { createTextareaBadge } from './components/textarea.js';
@@ -27,6 +27,22 @@ import { createFileUploadBadge } from './components/file-upload.js';
 import { createMarqueeBadge } from './components/marquee.js';
 import { createCheckboxBadge } from './components/checkbox.js';
 import { createLinkBadge } from './components/link.js';
+import { createTabsBadge } from './components/tabs.js';
+import { createAccordionBadge } from './components/accordion.js';
+import { createSliderBadge } from './components/slider.js';
+import { createChipsBadge } from './components/chips.js';
+import { createPopoverBadge } from './components/popover.js';
+import { createCommandPaletteBadge } from './components/command-palette.js';
+import { createOtpInputBadge } from './components/otp-input.js';
+import { createAlertBadge } from './components/alert.js';
+import { createAvatarBadge } from './components/avatar.js';
+import { createBreadcrumbsBadge } from './components/breadcrumbs.js';
+import { createPaginationBadge } from './components/pagination.js';
+import { createStatCardBadge } from './components/stat-card.js';
+import { createPricingCardBadge } from './components/pricing-card.js';
+import { createTimelineBadge } from './components/timeline.js';
+import { createEmptyStateBadge } from './components/empty-state.js';
+import { createDrawerBadge } from './components/drawer.js';
 
 const boardDock = document.querySelector('.board-dock');
 
@@ -83,7 +99,7 @@ if (boardDock) {
             initialLoading: true,
             avatarText: 'ZR',
             titleText: 'Tablero sincronizado',
-            subtitleText: '28 piezas activas'
+            subtitleText: '44 piezas activas'
         }),
         createModalBadge({
             buttonLabel: 'Abrir modal',
@@ -194,6 +210,139 @@ if (boardDock) {
         createLinkBadge({
             labelText: 'Link',
             onNavigate: (text) => showToast(text)
+        }),
+        createTabsBadge({
+            labelText: 'Tabs',
+            onChange: (tab) => showToast(`Vista: ${tab.label}`)
+        }),
+        createAccordionBadge({
+            labelText: 'Accordion',
+            initialOpenIndex: 0
+        }),
+        createSliderBadge({
+            labelText: 'Range Slider',
+            initialSingle: 72,
+            initialRange: [180, 720],
+            onSingleChange: (_val, formatted) => showToast(`Opacidad: ${formatted}`),
+            onRangeChange: (_range, formatted) => showToast(`Precio: ${formatted}`)
+        }),
+        createChipsBadge({
+            labelText: 'Chips',
+            onFilterChange: (_all, name, active) => showToast(`${name}: ${active ? 'activado' : 'desactivado'}`),
+            onTagRemove: (tag) => showToast(`Etiqueta quitada: ${tag}`)
+        }),
+        createPopoverBadge({
+            labelText: 'Tooltip & Popover',
+            onAction: (action) => showToast(action.label)
+        }),
+        createCommandPaletteBadge({
+            labelText: 'Command Palette',
+            commands: [
+                {
+                    id: 'open-modal',
+                    group: 'Acciones',
+                    label: 'Abrir modal de confirmación',
+                    icon: 'modal',
+                    shortcut: 'M',
+                    action: () =>
+                        openModal({
+                            title: 'Confirmar cambios',
+                            message: 'Lanzado directamente desde la paleta de comandos ⌘K.',
+                            confirmLabel: 'Aceptar',
+                            onConfirm: () => showToast('Cambios confirmados')
+                        })
+                },
+                {
+                    id: 'open-cart',
+                    group: 'Acciones',
+                    label: 'Abrir carrito lateral',
+                    icon: 'cart',
+                    shortcut: 'C',
+                    action: () => document.querySelector('.badge-cart-drawer__trigger')?.click()
+                },
+                {
+                    id: 'copy-ink',
+                    group: 'Tokens',
+                    label: 'Copiar token --ink (#1D1D1F)',
+                    icon: 'copy',
+                    shortcut: 'T',
+                    action: async () => {
+                        try {
+                            await navigator.clipboard?.writeText('#1D1D1F');
+                        } catch {
+                            // Fallback silencioso
+                        }
+                        showToast('Copiado #1D1D1F');
+                    }
+                },
+                {
+                    id: 'jump-table',
+                    group: 'Navegación',
+                    label: 'Ir a Data Table',
+                    icon: 'table',
+                    shortcut: 'G D',
+                    action: () => {
+                        document.querySelector('.badge-data-table')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        showToast('Data Table');
+                    }
+                },
+                {
+                    id: 'jump-slider',
+                    group: 'Navegación',
+                    label: 'Ir a Range Slider',
+                    icon: 'spark',
+                    shortcut: 'G S',
+                    action: () => {
+                        document.querySelector('.badge-slider')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        showToast('Range Slider');
+                    }
+                }
+            ]
+        }),
+        createOtpInputBadge({
+            labelText: 'OTP Input',
+            expectedCode: '123456',
+            onComplete: (_code, valid) => showToast(valid ? 'Código verificado' : 'Código inválido')
+        }),
+        createAlertBadge({
+            labelText: 'Alert',
+            onDismiss: (alert) => showToast(`Cerrado: ${alert.title}`)
+        }),
+        createAvatarBadge({
+            labelText: 'Avatar',
+            onSelect: (person) => showToast(person.name)
+        }),
+        createBreadcrumbsBadge({
+            labelText: 'Breadcrumbs',
+            onNavigate: (item) => showToast(`Ruta: ${item}`)
+        }),
+        createPaginationBadge({
+            labelText: 'Pagination',
+            totalPages: 12,
+            initialPage: 2,
+            onChange: (page, total) => showToast(`Página ${page} de ${total}`)
+        }),
+        createStatCardBadge({
+            labelText: 'Stat Card',
+            onPeriodChange: (period) => showToast(`Periodo ${period.key}: ${period.formatted}`)
+        }),
+        createPricingCardBadge({
+            labelText: 'Pricing Card',
+            onSelect: ({ planName, price, cycle }) => showToast(`Plan ${planName}: S/ ${price}/mes (${cycle})`)
+        }),
+        createTimelineBadge({
+            labelText: 'Timeline',
+            initialIndex: 2,
+            onSelect: (ev) => showToast(`Estado: ${ev.title}`)
+        }),
+        createEmptyStateBadge({
+            labelText: 'Empty State',
+            onPrimary: () => showToast('Creando nuevo proyecto…'),
+            onSecondary: () => showToast('Explorando plantillas')
+        }),
+        createDrawerBadge({
+            labelText: 'Drawer / Sheet',
+            onApply: (mode) => showToast(`Filtros aplicados (${mode})`)
         })
     );
 }

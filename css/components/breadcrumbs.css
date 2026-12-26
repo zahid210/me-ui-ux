@@ -1,0 +1,115 @@
+.badge-breadcrumbs {
+    min-width: 304px;
+}
+
+.badge-breadcrumbs__nav {
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.36);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.74),
+            0 4px 12px rgba(29, 29, 31, 0.05);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.badge-breadcrumbs__nav::-webkit-scrollbar {
+    display: none;
+}
+
+.badge-breadcrumbs__list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.badge-breadcrumbs__thumb {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--crumb-w, 0px);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow:
+            inset 0 1px 0 #ffffff,
+            0 3px 8px rgba(29, 29, 31, 0.08);
+    transform: translateX(var(--crumb-x, 0px));
+    pointer-events: none;
+    z-index: 0;
+}
+
+.badge-breadcrumbs__list.is-ready .badge-breadcrumbs__thumb {
+    transition:
+            transform 0.38s cubic-bezier(0.34, 1.32, 0.4, 1),
+            width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-breadcrumbs__item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.badge-breadcrumbs__link {
+    border: none;
+    border-radius: 999px;
+    padding: 5px 9px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.badge-breadcrumbs__link:hover {
+    color: var(--ink);
+}
+
+.badge-breadcrumbs__link[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.badge-breadcrumbs__link:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: 2px;
+}
+
+.badge-breadcrumbs__sep {
+    width: 11px;
+    height: 11px;
+    color: rgba(29, 29, 31, 0.32);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.badge-breadcrumbs__sep svg {
+    width: 11px;
+    height: 11px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-breadcrumbs__list.is-ready .badge-breadcrumbs__thumb,
+    .badge-breadcrumbs__link {
+        transition: none;
+    }
+}

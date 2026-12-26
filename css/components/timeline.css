@@ -1,0 +1,200 @@
+.badge-timeline {
+    width: 296px;
+}
+
+.badge-timeline__list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 2px 0;
+}
+
+.badge-timeline__rail,
+.badge-timeline__fill {
+    position: absolute;
+    left: var(--tl-x, 17px);
+    top: var(--tl-start, 18px);
+    width: 3px;
+    height: var(--tl-span, 0px);
+    border-radius: 999px;
+    transform-origin: top center;
+    pointer-events: none;
+}
+
+.badge-timeline__rail {
+    transform: translateX(-50%);
+    background: rgba(29, 29, 31, 0.12);
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+.badge-timeline__fill {
+    transform: translateX(-50%) scaleY(var(--tl-progress, 0));
+    background: linear-gradient(
+            180deg,
+            rgba(29, 29, 31, 0.72) 0%,
+            var(--ink) 80%,
+            rgba(255, 255, 255, 0.9) 100%
+    );
+    box-shadow: 0 0 10px rgba(29, 29, 31, 0.18);
+    will-change: transform;
+}
+
+.badge-timeline__list.is-ready .badge-timeline__fill {
+    transition: transform 0.52s cubic-bezier(0.34, 1.32, 0.4, 1);
+}
+
+.badge-timeline__item {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 7px 9px 7px 6px;
+    border: none;
+    border-radius: 14px;
+    background: transparent;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.badge-timeline__item:hover {
+    background: rgba(255, 255, 255, 0.34);
+}
+
+.badge-timeline__item:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.45);
+    outline-offset: 2px;
+}
+
+.badge-timeline__node {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.94),
+            0 3px 8px rgba(29, 29, 31, 0.08);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    transition:
+            background-color 0.3s ease,
+            color 0.3s ease,
+            transform 0.38s cubic-bezier(0.34, 1.42, 0.4, 1),
+            box-shadow 0.3s ease;
+}
+
+.badge-timeline__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: transform 0.28s ease, opacity 0.22s ease;
+}
+
+.badge-timeline__check {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: scale(0.4) rotate(-28deg);
+    transition:
+            transform 0.36s cubic-bezier(0.34, 1.45, 0.4, 1),
+            opacity 0.22s ease;
+}
+
+.badge-timeline__check svg {
+    width: 11px;
+    height: 11px;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.badge-timeline__item.is-done .badge-timeline__node {
+    background: rgba(29, 29, 31, 0.86);
+    color: #f5f5f7;
+}
+
+.badge-timeline__item.is-done .badge-timeline__dot {
+    opacity: 0;
+    transform: scale(0.3);
+}
+
+.badge-timeline__item.is-done .badge-timeline__check {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.badge-timeline__item[aria-current="step"] .badge-timeline__node {
+    background: var(--ink);
+    color: #ffffff;
+    transform: scale(1.1);
+    box-shadow:
+            0 0 0 4px rgba(255, 255, 255, 0.62),
+            0 6px 14px rgba(29, 29, 31, 0.2);
+}
+
+.badge-timeline__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.badge-timeline__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.badge-timeline__title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+    transition: color 0.22s ease;
+}
+
+.badge-timeline__item.is-done .badge-timeline__title,
+.badge-timeline__item[aria-current="step"] .badge-timeline__title {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.badge-timeline__time {
+    font-size: 0.68rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.badge-timeline__desc {
+    font-size: 0.72rem;
+    line-height: 1.38;
+    color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-timeline__list.is-ready .badge-timeline__fill,
+    .badge-timeline__item,
+    .badge-timeline__node,
+    .badge-timeline__dot,
+    .badge-timeline__check,
+    .badge-timeline__title {
+        transition: none;
+    }
+}

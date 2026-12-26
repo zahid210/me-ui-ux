@@ -1,0 +1,205 @@
+.badge-avatar {
+    min-width: 248px;
+    gap: 12px;
+}
+
+.badge-avatar__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.badge-avatar__singles {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.badge-avatar__item {
+    position: relative;
+    width: var(--av-size, 36px);
+    height: var(--av-size, 36px);
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: linear-gradient(145deg, rgba(29, 29, 31, 0.88) 0%, rgba(72, 72, 78, 0.86) 100%);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.34),
+            0 4px 10px rgba(29, 29, 31, 0.14);
+    color: #f5f5f7;
+    font-family: var(--font-sans);
+    font-size: calc(var(--av-size, 36px) * 0.33);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.24s cubic-bezier(0.34, 1.45, 0.4, 1), box-shadow 0.2s ease;
+}
+
+.badge-avatar__item--light {
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--ink);
+    box-shadow:
+            inset 0 1px 0 #ffffff,
+            0 4px 10px rgba(29, 29, 31, 0.08);
+}
+
+.badge-avatar__item:hover {
+    transform: translateY(-2px) scale(1.04);
+}
+
+.badge-avatar__item:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.48);
+    outline-offset: 2px;
+}
+
+.badge-avatar__item--sm {
+    --av-size: 30px;
+}
+
+.badge-avatar__item--md {
+    --av-size: 36px;
+}
+
+.badge-avatar__item--lg {
+    --av-size: 42px;
+}
+
+.badge-avatar__status {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    box-shadow: 0 0 0 2px rgba(242, 242, 245, 0.94);
+}
+
+.badge-avatar__status--online {
+    background: #2e9469;
+    animation: avatarOnlinePulse 2.6s ease-in-out infinite;
+}
+
+@keyframes avatarOnlinePulse {
+    0%, 100% {
+        box-shadow:
+                0 0 0 2px rgba(242, 242, 245, 0.94),
+                0 0 0 2px rgba(46, 148, 105, 0.28);
+    }
+    50% {
+        box-shadow:
+                0 0 0 2px rgba(242, 242, 245, 0.94),
+                0 0 0 5px rgba(46, 148, 105, 0);
+    }
+}
+
+.badge-avatar__status--away {
+    background: #d4941a;
+}
+
+.badge-avatar__status--offline {
+    background: #98989f;
+}
+
+/* Grupo solapado */
+.badge-avatar__group-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.34);
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.72),
+            0 4px 12px rgba(29, 29, 31, 0.04);
+}
+
+.badge-avatar__group {
+    display: inline-flex;
+    align-items: center;
+}
+
+.badge-avatar__group .badge-avatar__item {
+    --av-size: 30px;
+    box-shadow:
+            0 0 0 2px rgba(255, 255, 255, 0.88),
+            0 3px 8px rgba(29, 29, 31, 0.1);
+}
+
+.badge-avatar__group .badge-avatar__item + .badge-avatar__item {
+    margin-left: -9px;
+    transition:
+            margin-left 0.32s cubic-bezier(0.34, 1.38, 0.4, 1),
+            transform 0.24s cubic-bezier(0.34, 1.45, 0.4, 1),
+            box-shadow 0.2s ease;
+}
+
+.badge-avatar__group:hover .badge-avatar__item + .badge-avatar__item {
+    margin-left: -4px;
+}
+
+.badge-avatar__group .badge-avatar__item:hover {
+    z-index: 5;
+}
+
+.badge-avatar__overflow {
+    margin-left: -9px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow:
+            0 0 0 2px rgba(255, 255, 255, 0.92),
+            0 3px 8px rgba(29, 29, 31, 0.08);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 2;
+    transition:
+            margin-left 0.32s cubic-bezier(0.34, 1.38, 0.4, 1),
+            background-color 0.18s ease,
+            transform 0.22s cubic-bezier(0.34, 1.45, 0.4, 1);
+}
+
+.badge-avatar__group:hover .badge-avatar__overflow {
+    margin-left: -4px;
+}
+
+.badge-avatar__overflow:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.badge-avatar__overflow:focus-visible {
+    outline: 2px solid rgba(29, 29, 31, 0.48);
+    outline-offset: 2px;
+}
+
+.badge-avatar__meta {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge-avatar__item,
+    .badge-avatar__overflow,
+    .badge-avatar__group .badge-avatar__item + .badge-avatar__item {
+        transition: none;
+    }
+
+    .badge-avatar__status--online {
+        animation: none;
+    }
+}
